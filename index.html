@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Desvendando Bancos de Dados</title>
+    <!-- Carregando o Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Carregando a fonte Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&display=swap" rel="stylesheet">
+    <style>
+        /* Aplicando a fonte Inter como padrão */
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+        /* Pequeno truque para o offset da navegação sticky */
+        section {
+            padding-top: 80px;
+            margin-top: -80px;
+        }
+    </style>
+</head>
+<body class="bg-gray-50 text-gray-800">
+
+    <!-- Cabeçalho com Navegação Fixa -->
+    <header class="bg-gray-800 text-white shadow-lg sticky top-0 z-50">
+        <nav class="container mx-auto px-6 py-4 flex flex-col md:flex-row justify-between items-center">
+            <h1 class="text-2xl font-bold">Desvendando Bancos de Dados 🚀</h1>
+            <ul class="flex flex-wrap justify-center space-x-4 md:space-x-6 mt-4 md:mt-0">
+                <li><a href="#inicio" class="hover:text-indigo-300 transition-colors">Início</a></li>
+                <li><a href="#cotidiano" class="hover:text-indigo-300 transition-colors">Cotidiano</a></li>
+                <li><a href="#conceitos" class="hover:text-indigo-300 transition-colors">Conceitos</a></li>
+                <li><a href="#futuro" class="hover:text-indigo-300 transition-colors">O Futuro</a></li>
+                <li><a href="#quiz" class="hover:text-indigo-300 transition-colors">Quiz</a></li>
+                <li><a href="#atividade" class="hover:text-indigo-300 transition-colors">Atividade</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- Conteúdo Principal -->
+    <main class="container mx-auto px-6 py-8 max-w-6xl">
+
+        <!-- Seção de Instruções (ADICIONADA) -->
+        <div class="bg-yellow-100 border-l-4 border-yellow-500 text-yellow-800 p-6 rounded-lg shadow-md mb-12 mt-8">
+            <h3 class="text-xl font-bold mb-3">📋 Instruções da Aula:</h3>
+            <ol class="list-decimal list-inside space-y-1">
+                <li>Leia atentamente todo o conteúdo abaixo.</li>
+                <li>Responda ao Quiz interativo para testar seu conhecimento.</li>
+                <li>Responda as questões da "Atividade de Hoje" em seu caderno.</li>
+            </ol>
+        </div>
+
+        <!-- Seção: Início (Hero) -->
+        <section id="inicio" class="text-center bg-indigo-600 text-white rounded-lg shadow-xl p-12 mb-16 -mt-8">
+            <!-- O padding-top e margin-top negativo da section são compensados pelo padding maior aqui -->
+            <h2 class="text-4xl font-bold mb-4">Olá, futuros DEVs!</h2>
+            <p class="text-xl text-indigo-100 max-w-3xl mx-auto">
+                Vocês já pararam para pensar como o Spotify sabe suas músicas favoritas, ou como a Amazon guarda seu carrinho de compras? A resposta é: <strong>Bancos de Dados</strong>.
+            </p>
+            <p class="text-lg text-indigo-200 mt-4 max-w-2xl mx-auto">
+                <strong>Analogia Rápida:</strong> Pense em um banco de dados como o <strong>cérebro digital</strong> de qualquer aplicativo. Ele é o lugar super organizado onde guardamos, buscamos e gerenciamos todas as informações importantes. Sem ele, todo app teria "amnésia" a cada segundo.
+            </p>
+        </section>
+
+        <!-- Seção: Uso no Cotidiano -->
+        <section id="cotidiano" class="mb-16">
+            <h2 class="text-3xl font-bold text-center mb-10">Onde os Bancos de Dados se Escondem no seu Dia a Dia?</h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                
+                <!-- Card 1: Streaming -->
+                <div class="bg-white p-6 rounded-lg shadow-md hover:shadow-lg transition-shadow">
+                    <h3 class="text-xl font-bold text-red-600 mb-2">🎬 Streaming (Netflix, Spotify)</h3>
+                    <p class="text-gray-700">
+                        <strong>Analogia:</strong> Uma gigantesca prateleira de filmes e músicas.
+                    </p>
+                    <p class="text-gray-700 mt-2">
+                        <strong>O que o BD faz?</strong> Ele guarda quais filmes/músicas você já viu (<code>histórico</code>), quais você marcou como "gostei" (<code>preferências</code>), suas <code>playlists</code> customizadas e até onde você parou de assistir um episódio. É com base nisso que o algoritmo te recomenda novidades.
+                    </p>
+                </div>
+
+                <!-- Card 2: Redes Sociais -->
+                <div class="bg-white p-6 rounded-lg shadow-md hover:shadow-lg transition-shadow">
+                    <h3 class="text-xl font-bold text-blue-500 mb-2">📸 Redes Sociais (Instagram, TikTok)</h3>
+                    <p class="text-gray-700">
+                        <strong>Analogia:</strong> Um diário global infinito e conectado.
+                    </p>
+                    <p class="text-gray-700 mt-2">
+                        <strong>O que o BD faz?</strong> Armazena seu perfil, suas fotos, vídeos, cada <code>like</code>, cada <code>comentário</code>. O mais importante é como ele armazena os <code>relacionamentos</code>: quem segue quem, quem é amigo de quem. O seu *feed* é o resultado de uma busca complexa no BD.
+                    </p>
+                </div>
+
+                <!-- Card 3: E-commerce -->
+                <div class="bg-white p-6 rounded-lg shadow-md hover:shadow-lg transition-shadow">
+                    <h3 class="text-xl font-bold text-yellow-500 mb-2">🛒 E-commerce (Amazon, Magalu)</h3>
+                    <p class="text-gray-700">
+                        <strong>Analogia:</strong> O estoque e o caixa de uma loja gigante.
+                    </p>
+                    <p class="text-gray-700 mt-2">
+                        <strong>O que o BD faz?</strong> Gerencia milhões de <code>produtos</code> (descrição, foto, preço), controla quantos itens ainda existem (<code>estoque</code>), guarda seus dados de cliente, seu <code>carrinho</code> abandonado e processa todos os <code>pedidos</code>. As <code>avaliações</code> (reviews) de produtos também ficam lá.
+                    </p>
+                </div>
+
+                <!-- Card 4: App de Banco -->
+                <div class="bg-white p-6 rounded-lg shadow-md hover:shadow-lg transition-shadow">
+                    <h3 class="text-xl font-bold text-purple-600 mb-2">💳 Apps de Banco (Nubank, Inter)</h3>
+                    <p class="text-gray-700">
+                        <strong>Analogia:</strong> Um livro-caixa digital ultra-seguro e instantâneo.
+                    </p>
+                    <p class="text-gray-700 mt-2">
+                        <strong>O que o BD faz?</strong> Guarda seu <code>saldo</code>, e cada <code>transação</code> (PIX, boleto, compra no cartão) que você já fez. A segurança aqui é máxima. O BD garante que uma transação (ex: um PIX) só é completada se o dinheiro sair da sua conta E chegar na outra. Isso se chama <code>Atomicidade</code>.
+                    </p>
+                </div>
+
+                <!-- Card 5: Jogos Online -->
+                <div class="bg-white p-6 rounded-lg shadow-md hover:shadow-lg transition-shadow">
+                    <h3 class="text-xl font-bold text-green-600 mb-2">🎮 Jogos Online (Fortnite, LoL)</h3>
+                    <p class="text-gray-700">
+                        <strong>Analogia:</strong> O "vestiário" e o "placar" do jogo.
+                    </p>
+                    <p class="text-gray-700 mt-2">
+                        <strong>O que o BD faz?</strong> Salva o progresso do seu personagem (nível, XP), todos os itens que você comprou ou ganhou (<code>inventário</code>/<code>skins</code>), sua lista de amigos e quem está no topo do <code>ranking</code>. Ele precisa ser rápido para carregar seu perfil sem demora.
+                    </p>
+                </div>
+
+                <!-- Card 6: GPS -->
+                <div class="bg-white p-6 rounded-lg shadow-md hover:shadow-lg transition-shadow">
+                    <h3 class="text-xl font-bold text-cyan-600 mb-2">🗺️ GPS (Waze, Google Maps)</h3>
+                    <p class="text-gray-700">
+                        <strong>Analogia:</strong> Um mapa inteligente com anotações ao vivo.
+                    </p>
+                    <p class="text-gray-700 mt-2">
+                        <strong>O que o BD faz?</strong> Armazena dados geográficos (ruas, mapas). O mais complexo é que ele recebe e processa dados em tempo real de milhares de motoristas (<code>localização</code>, <code>velocidade</code>) para calcular a melhor rota e estimar o trânsito.
+                    </p>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- Seção: Conceitos Chave (RESTAURADA E EXPANDIDA) -->
+        <section id="conceitos" class="mb-16">
+            <h2 class="text-3xl font-bold text-center mb-10">Os Conceitos-Chave (Sem "BD-onês"!)</h2>
+            <div class="bg-white rounded-lg shadow-lg p-8">
+                <ul class="space-y-8 divide-y divide-gray-200">
+                    
+                    <!-- Conceito 1: SGBD -->
+                    <li class="pt-6 first:pt-0">
+                        <h3 class="text-xl font-bold text-indigo-700">1. SGBD (Sistema de Gerenciamento de BD)</h3>
+                        <p class="text-gray-700"><strong>Analogia:</strong> O <strong>"Software Gerente"</strong> da biblioteca. É o programa principal.</p>
+                        <p class="text-gray-700 mt-1">O Banco de Dados são os dados (os livros na estante). O SGBD é o software que gerencia tudo (<code>MySQL</code>, <code>PostgreSQL</code>, <code>SQL Server</code>, <code>MongoDB</code>). Ele controla quem acessa, garante a segurança e organiza os dados.</p>
+                    </li>
+
+                    <!-- Conceito 2: Tabela, Coluna, Linha -->
+                    <li class="pt-6">
+                        <h3 class="text-xl font-bold text-indigo-700">2. Tabela, Coluna e Linha (Table, Column, Row)</h3>
+                        <p class="text-gray-700"><strong>Analogia:</strong> A <strong>"Planilha"</strong> (Tabela), seus <strong>"Cabeçalhos"</strong> (Colunas) e as <strong>"Linhas preenchidas"</strong> (Linhas/Registros).</p>
+                        <p class="text-gray-700 mt-1">Esta é a estrutura básica. Uma tabela <code>Alunos</code> tem colunas (<code>ID_Aluno</code>, <code>Nome</code>, <code>Email</code>) e linhas (<code>1</code>, <code>'João Silva'</code>, <code>'joao@email.com'</code>).</p>
+                    </li>
+
+                    <!-- Conceito 3: Chaves (PK & FK) -->
+                    <li class="pt-6">
+                        <h3 class="text-xl font-bold text-indigo-700">3. Chave Primária (PK) vs. Chave Estrangeira (FK)</h3>
+                        <p class="text-gray-700"><strong>PK (Primary Key):</strong> O <strong>"CPF" ou "ID"</strong> da linha. É o identificador único que NUNCA se repete (ex: <code>ID_Aluno</code>).</p>
+                        <p class="text-gray-700 mt-1"><strong>FK (Foreign Key):</strong> O <strong>"Atalho" ou "Link"</strong> que conecta tabelas. Na tabela <code>Matrículas</code>, a coluna <code>ID_Aluno</code> é uma FK que "aponta" para a PK da tabela <code>Alunos</code>. É isso que cria o "R" de Bancos <strong>Relacionais</strong>.</p>
+                    </li>
+
+                    <!-- Conceito 4: SQL -->
+                    <li class="pt-6">
+                        <h3 class="text-xl font-bold text-indigo-700">4. SQL (Structured Query Language)</h3>
+                        <p class="text-gray-700"><strong>Analogia:</strong> O <strong>"Idioma universal"</strong> para "conversar" com bancos de dados relacionais.</p>
+                        <p class="text-gray-700 mt-2"><strong>Os 4 comandos essenciais (CRUD):</strong></p>
+                        <ul class="list-disc list-inside mt-2 space-y-1">
+                            <li><strong>C</strong>reate (Criar): <code>INSERT INTO Alunos...</code> (Adiciona nova linha)</li>
+                            <li><strong>R</strong>ead (Ler): <code>SELECT * FROM Alunos...</code> (Busca linhas)</li>
+                            <li><strong>U</strong>pdate (Atualizar): <code>UPDATE Alunos SET Nome = ...</code> (Modifica linha)</li>
+                            <li><strong>D</strong>elete (Deletar): <code>DELETE FROM Alunos WHERE ...</code> (Apaga linha)</li>
+                        </ul>
+                        <p class="text-gray-700 mt-2"><strong>O comando mais poderoso (JOIN):</strong></p>
+                        <code class="block bg-gray-100 text-gray-800 p-3 rounded-md mt-1 font-mono">
+                            SELECT Alunos.Nome, Cursos.NomeCurso 
+                            FROM Alunos
+                            JOIN Matrículas ON Alunos.ID_Aluno = Matrículas.ID_Aluno
+                            JOIN Cursos ON Matrículas.ID_Curso = Cursos.ID_Curso;
+                        </code>
+                        <p class="text-gray-700 mt-1"><strong>Tradução:</strong> "Traga-me o nome do aluno e o nome do curso, cruzando as tabelas Alunos, Matrículas e Cursos usando suas chaves (links)."</p>
+                    </li>
+                    
+                    <!-- Conceito 5: Normalização -->
+                    <li class="pt-6">
+                        <h3 class="text-xl font-bold text-indigo-700">5. Normalização</h3>
+                        <p class="text-gray-700"><strong>Analogia:</strong> A arte de <strong>"arrumar a bagunça"</strong> ou "não repetir informação desnecessariamente".</p>
+                        <p class="text-gray-700 mt-1">É o processo de organizar as tabelas para reduzir a redundância. Em vez de escrever "Endereço: Rua A, Bairro B, Cidade C, UF D" em 100 pedidos do *mesmo* cliente, você cria uma tabela <code>Endereços</code> e apenas "linka" o ID do endereço. Isso economiza espaço e evita erros (se o cliente mudar de endereço, você só atualiza em *um* lugar).</p>
+                    </li>
+
+                    <!-- Conceito 6: ACID -->
+                    <li class="pt-6">
+                        <h3 class="text-xl font-bold text-indigo-700">6. Propriedades ACID</h3>
+                        <p class="text-gray-700"><strong>Analogia:</strong> As <strong>"Regras de Ouro"</strong> de uma transação bancária (como um PIX).</p>
+                        <p class="text-gray-700 mt-1">Garante que transações sejam confiáveis. O BD não vai deixar o dinheiro "sumir" no meio de um PIX.</p>
+                        <ul class="list-disc list-inside mt-2 space-y-1">
+                            <li><strong>A</strong>tomicidade: Ou a transação acontece 100% (dinheiro sai da conta A E entra na B), ou ela falha 100% (nada acontece).</li>
+                            <li><strong>C</strong>onsistência: O BD nunca deixa os dados ficarem "quebrados" (ex: saldo negativo onde não pode).</li>
+                            <li><strong>I</strong>solamento: Duas transações ao mesmo tempo não interferem uma na outra.</li>
+                            <li><strong>D</strong>urabilidade: Uma vez que o BD diz "OK, transação feita!", ela está salva para sempre (mesmo que a luz caia).</li>
+                        </ul>
+                    </li>
+
+                </ul>
+            </div>
+        </section>
+
+        <!-- Seção: O Futuro (RESTAURADA E EXPANDIDA) -->
+        <section id="futuro" class="mb-16">
+            <h2 class="text-3xl font-bold text-center mb-10">O Futuro: Para Onde os Dados Estão Indo?</h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                
+                <!-- Futuro 1: NoSQL -->
+                <div class="bg-white p-6 rounded-lg shadow-md">
+                    <h3 class="text-xl font-bold text-green-700 mb-2">1. Bancos NoSQL (Not Only SQL)</h3>
+                    <p class="text-gray-700"><strong>Analogia:</strong> <strong>"Caixas de bagunça organizada"</strong> (Documentos JSON) em vez de planilhas rígidas.</p>
+                    <p class="text-gray-700 mt-2">Perfeitos para dados flexíveis e em enorme volume (posts de redes sociais, logs). São conhecidos pela velocidade e escalabilidade horizontal (adicionar mais máquinas baratas). Ex: <strong>MongoDB</strong> (documentos), <strong>Redis</strong> (chave-valor).</p>
+                </div>
+
+                <!-- Futuro 2: Cloud -->
+                <div class="bg-white p-6 rounded-lg shadow-md">
+                    <h3 class="text-xl font-bold text-blue-700 mb-2">2. Cloud Databases (Nuvem)</h3>
+                    <p class="text-gray-700"><strong>Analogia:</strong> <strong>"Alugar uma biblioteca"</strong> (da AWS, Google, Azure) em vez de construir a sua.</p>
+                    <p class="text-gray-700 mt-2">Ninguém mais monta servidor no porão. Você paga pelo que usa, tem escalabilidade infinita (cresce e diminui sob demanda) e não se preocupa com backups ou falhas de hardware. Ex: <strong>Amazon RDS</strong>, <strong>Google Cloud SQL</strong>.</p>
+                </div>
+
+                <!-- Futuro 3: Data Warehouse & Lake -->
+                <div class="bg-white p-6 rounded-lg shadow-md">
+                    <h3 class="text-xl font-bold text-yellow-600 mb-2">3. Data Warehouse vs. Data Lake</h3>
+                    <p class="text-gray-700"><strong>Analogia:</strong> O <strong>"Galpão Organizado"</strong> vs. o <strong>"Lago Bruto"</strong>.</p>
+                    <p class="text-gray-700 mt-2"><strong>Data Warehouse:</strong> Um BD gigante e otimizado para *análises* e relatórios (BI). Os dados chegam limpos e estruturados (o "galpão").</p>
+                    <p class="text-gray-700 mt-2"><strong>Data Lake:</strong> Um repositório que aceita *tudo* (planilhas, vídeos, logs, áudios) na sua forma bruta (o "lago"). Os cientistas de dados "pescam" o que precisam para treinar IAs.</p>
+                </div>
+
+                <!-- Futuro 4: Vector DB -->
+                <div class="bg-white p-6 rounded-lg shadow-md">
+                    <h3 class="text-xl font-bold text-cyan-600 mb-2">4. Bancos de Vetores (Vector DBs)</h3>
+                    <p class="text-gray-700"><strong>Analogia:</strong> Um BD que armazena o <strong>"significado"</strong> ou a "essência" das coisas, não só o texto exato.</p>
+                    <p class="text-gray-700 mt-2">É a tecnologia por trás de IAs Generativas (como o ChatGPT). Ele transforma palavras, imagens e áudios em números (vetores) e consegue encontrar coisas "parecidas". Ex: Buscar "gato laranja" e achar uma foto de um "felino ruivo".</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Seção: Quiz Interativo (RESTAURADA) -->
+        <section id="quiz" class="mb-16">
+            <h2 class="text-3xl font-bold text-center mb-10">Teste seu Conhecimento! 🧠</h2>
+            <div class="bg-white rounded-lg shadow-lg p-8 max-w-4xl mx-auto space-y-8" id="quiz-container">
+
+                <!-- Pergunta 1 -->
+                <div class="quiz-question border-b pb-6">
+                    <h3 class="text-xl font-bold text-gray-800">1. Qual conceito garante que uma transação (como um PIX) ou aconteça 100% ou falhe 100%, nunca deixando o BD em estado "quebrado"?</h3>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mt-4">
+                        <button class="quiz-option text-left p-4 rounded-lg border-2 border-gray-200 hover:border-indigo-500 hover:bg-indigo-50 transition-colors" data-correct="false">Normalização</button>
+                        <button class="quiz-option text-left p-4 rounded-lg border-2 border-gray-200 hover:border-indigo-500 hover:bg-indigo-50 transition-colors" data-correct="true">Atomicidade (o "A" de ACID)</button>
+                        <button class="quiz-option text-left p-4 rounded-lg border-2 border-gray-200 hover:border-indigo-500 hover:bg-indigo-50 transition-colors" data-correct="false">Durabilidade (o "D" de ACID)</button>
+                        <button class="quiz-option text-left p-4 rounded-lg border-2 border-gray-200 hover:border-indigo-500 hover:bg-indigo-50 transition-colors" data-correct="false">Chave Estrangeira (FK)</button>
+                    </div>
+                    <p class="quiz-feedback hidden mt-4 p-3 rounded-md"></p>
+                </div>
+
+                <!-- Pergunta 2 -->
+                <div class="quiz-question border-b pb-6">
+                    <h3 class="text-xl font-bold text-gray-800">2. Para que serve o comando `JOIN` em SQL?</h3>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mt-4">
+                        <button class="quiz-option text-left p-4 rounded-lg border-2 border-gray-200 hover:border-indigo-500 hover:bg-indigo-50 transition-colors" data-correct="false">Para deletar duas tabelas ao mesmo tempo.</button>
+                        <button class="quiz-option text-left p-4 rounded-lg border-2 border-gray-200 hover:border-indigo-500 hover:bg-indigo-50 transition-colors" data-correct="false">Para criar uma nova linha em uma tabela.</button>
+                        <button class="quiz-option text-left p-4 rounded-lg border-2 border-gray-200 hover:border-indigo-500 hover:bg-indigo-50 transition-colors" data-correct="true">Para combinar dados de duas ou mais tabelas usando suas chaves (links).</button>
+                        <button class="quiz-option text-left p-4 rounded-lg border-2 border-gray-200 hover:border-indigo-500 hover:bg-indigo-50 transition-colors" data-correct="false">Para atualizar o nome de uma coluna.</button>
+                    </div>
+                    <p class="quiz-feedback hidden mt-4 p-3 rounded-md"></p>
+                </div>
+
+                <!-- Pergunta 3 -->
+                <div class="quiz-question border-b pb-6">
+                    <h3 class="text-xl font-bold text-gray-800">3. Qual tipo de banco de dados é mais adequado para armazenar dados flexíveis e sem estrutura rígida, como posts de redes sociais ou logs?</h3>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mt-4">
+                        <button class="quiz-option text-left p-4 rounded-lg border-2 border-gray-200 hover:border-indigo-500 hover:bg-indigo-50 transition-colors" data-correct="true">NoSQL (ex: MongoDB)</button>
+                        <button class="quiz-option text-left p-4 rounded-lg border-2 border-gray-200 hover:border-indigo-500 hover:bg-indigo-50 transition-colors" data-correct="false">Relacional (SQL) (ex: MySQL)</button>
+                        <button class="quiz-option text-left p-4 rounded-lg border-2 border-gray-200 hover:border-indigo-500 hover:bg-indigo-50 transition-colors" data-correct="false">Vector Database</button>
+                        <button class="quiz-option text-left p-4 rounded-lg border-2 border-gray-200 hover:border-indigo-500 hover:bg-indigo-50 transition-colors" data-correct="false">Data Warehouse</button>
+                    </div>
+                    <p class="quiz-feedback hidden mt-4 p-3 rounded-md"></p>
+                </div>
+
+                <!-- Pergunta 4 -->
+                <div class="quiz-question border-b pb-6">
+                    <h3 class="text-xl font-bold text-gray-800">4. A "Normalização" é o processo de:</h3>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mt-4">
+                        <button class="quiz-option text-left p-4 rounded-lg border-2 border-gray-200 hover:border-indigo-500 hover:bg-indigo-50 transition-colors" data-correct="false">Acelerar o comando `SELECT` usando indexes.</button>
+                        <button class="quiz-option text-left p-4 rounded-lg border-2 border-gray-200 hover:border-indigo-500 hover:bg-indigo-50 transition-colors" data-correct="false">Salvar o banco de dados na nuvem.</button>
+                        <button class="quiz-option text-left p-4 rounded-lg border-2 border-gray-200 hover:border-indigo-500 hover:bg-indigo-50 transition-colors" data-correct="true">Organizar tabelas para reduzir a redundância (repetição) de dados.</button>
+                        <button class="quiz-option text-left p-4 rounded-lg border-2 border-gray-200 hover:border-indigo-500 hover:bg-indigo-50 transition-colors" data-correct="false">Fazer perguntas ao banco de dados usando IA.</button>
+                    </div>
+                    <p class="quiz-feedback hidden mt-4 p-3 rounded-md"></p>
+                </div>
+
+                <!-- Pergunta 5 -->
+                <div class="quiz-question">
+                    <h3 class="text-xl font-bold text-gray-800">5. O que é um SGBD?</h3>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mt-4">
+                        <button class="quiz-option text-left p-4 rounded-lg border-2 border-gray-200 hover:border-indigo-500 hover:bg-indigo-50 transition-colors" data-correct="false">É o mesmo que SQL (a linguagem).</button>
+                        <button class="quiz-option text-left p-4 rounded-lg border-2 border-gray-200 hover:border-indigo-500 hover:bg-indigo-50 transition-colors" data-correct="false">É o backup de segurança do banco de dados.</button>
+                        <button class="quiz-option text-left p-4 rounded-lg border-2 border-gray-200 hover:border-indigo-500 hover:bg-indigo-50 transition-colors" data-correct="false">É uma linha específica em uma tabela (um registro).</button>
+                        <button class="quiz-option text-left p-4 rounded-lg border-2 border-gray-200 hover:border-indigo-500 hover:bg-indigo-50 transition-colors" data-correct="true">É o *software* que gerencia o banco de dados (ex: MySQL, PostgreSQL).</button>
+                    </div>
+                    <p class="quiz-feedback hidden mt-4 p-3 rounded-md"></p>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- Seção: Atividade de Hoje (ADICIONADA) -->
+        <section id="atividade" class="mb-16">
+            <h2 class="text-3xl font-bold text-center mb-10">Atividade de Hoje ✍️</h2>
+            <div class="bg-white rounded-lg shadow-lg p-8 max-w-4xl mx-auto">
+                <p class="text-lg text-gray-700 text-center mb-8"><strong>Para pensar:</strong> Responda as perguntas abaixo em seu caderno. Elas não têm uma única resposta "certa". O objetivo é refletir sobre o impacto e o design dos bancos de dados para discutir na próxima aula.</p>
+                
+                <ol class="list-decimal list-inside space-y-6 text-gray-800 text-lg">
+                    <!-- Pergunta 1 -->
+                    <li class="font-semibold">
+                        <span class="font-normal">As redes sociais (como TikTok ou Instagram) usam seus dados para decidir exatamente o que mostrar a você. Qual você acha que deveria ser o <strong>limite ético</strong> no uso desses dados? Uma empresa deveria ter o direito de saber *tanto* sobre nós para prender nossa atenção?</span>
+                    </li>
+                    <!-- Pergunta 2 -->
+                    <li class="font-semibold">
+                        <span class="font-normal">Imagine que o PIX não tivesse a propriedade "Atomicidade" (do ACID). Descreva o tipo de caos que aconteceria em um único dia se as transações pudessem falhar pela metade (o dinheiro sair da sua conta mas *não* chegar na outra).</span>
+                    </li>
+                    <!-- Pergunta 3 -->
+                    <li class="font-semibold">
+                        <span class="font-normal">Discutimos sobre Bancos de Vetores que ajudam IAs a "entender o significado". Como você acha que a IA, que depende desses bancos, vai mudar o trabalho de um programador ou analista de sistemas nos próximos 5 anos?</span>
+                    </li>
+                    <!-- Pergunta 4 -->
+                    <li class="font-semibold">
+                        <span class="font-normal">Por que seria uma ideia muito ruim para uma loja como a Amazon tentar guardar *todos* os seus dados (Clientes, Produtos, Pedidos, Avaliações) em uma única tabela gigante? Quais problemas práticos isso causaria no dia a dia? (Pense na Normalização).</span>
+                    </li>
+                    <!-- Pergunta 5 -->
+                    <li class="font-semibold">
+                        <span class="font-normal">Dos exemplos do "Cotidiano" (Streaming, Jogo Online, GPS, E-commerce, App de Banco), qual você acha que teria o banco de dados <strong>mais difícil</strong> de projetar e manter? Por quê? (Considere fatores como velocidade, volume de dados, segurança, etc.)</span>
+                    </li>
+                </ol>
+            </div>
+        </section>
+
+
+    </main>
+
+    <!-- Rodapé -->
+    <footer class="bg-gray-800 text-gray-300 text-center p-6 mt-16">
+        <p>Feito com 🧠 e 💾 para os alunos de Desenvolvimento de Sistemas.</p>
+    </footer>
+
+    <!-- Script do Quiz (ADICIONADO) -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const quizContainer = document.getElementById('quiz-container');
+
+            quizContainer.addEventListener('click', (event) => {
+                if (!event.target.classList.contains('quiz-option')) {
+                    return;
+                }
+
+                const button = event.target;
+                const questionDiv = button.closest('.quiz-question');
+                const feedback = questionDiv.querySelector('.quiz-feedback');
+                const options = questionDiv.querySelectorAll('.quiz-option');
+
+                // Desabilitar todos os botões para esta pergunta
+                options.forEach(opt => {
+                    opt.disabled = true;
+                    opt.classList.remove('hover:border-indigo-500', 'hover:bg-indigo-50');
+                    // Mostrar a resposta correta
+                    if (opt.dataset.correct === 'true') {
+                        opt.classList.add('bg-green-100', 'border-green-500');
+                    }
+                });
+
+                // Verificar a resposta clicada
+                if (button.dataset.correct === 'true') {
+                    feedback.textContent = 'Correto! 🎉';
+                    feedback.classList.remove('hidden', 'bg-red-100', 'text-red-700');
+                    feedback.classList.add('bg-green-100', 'text-green-700');
+                } else {
+                    feedback.textContent = 'Incorreto. A resposta correta está destacada em verde.';
+                    feedback.classList.remove('hidden', 'bg-green-100', 'text-green-700');
+                    feedback.classList.add('bg-red-100', 'text-red-700');
+                    // Marcar a errada de vermelho
+                    button.classList.add('bg-red-100', 'border-red-500');
+                }
+            });
+        });
+    </script>
+    
+</body>
+</html>
